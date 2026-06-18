@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Calendar</title>
+</head>
+<body>
+
+    <div class="calendar-card">
+        <div class="calendar-day" id="day-name">Loading...</div>
+        <div class="calendar-date" id="date-number">--</div>
+        <div class="calendar-month-year" id="month-year">Loading...</div>
+    </div>
+
+    <script>
+        // Get today's date
+        const today = new Date();
+
+        // Arrays to convert numbers into words
+        const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+        // Extract information using JavaScript date methods
+        const dayName = days[today.getDay()];
+        const dateNumber = today.getDate();
+        const monthName = months[today.getMonth()];
+        const year = today.getFullYear();
+
+        // Display the data in the HTML
+        document.getElementById("day-name").innerHTML = dayName;
+        document.getElementById("date-number").innerHTML = dateNumber;
+        document.getElementById("month-year").innerHTML = `${monthName} ${year}`;
+    </script>
+
+</body>
+</html>
